@@ -1,14 +1,25 @@
 # Real-time identification of financial rogue waves
 
+**Partially reproduced** · **[Full QCA report](https://qca.limex.pro/file/01a1434c-ae30-7c71-9ba0-387b7a41f923--real-time-identification-of-the-onset-of-financial-rogue-waves)** · [Paper (arXiv v4)](https://arxiv.org/abs/2606.31475v4) · [Reviewed code](https://github.com/QuantCodeAutomata/qca-retrospective-rogue-wave-identification-in-volatil/tree/2ff88ad2f37af422dd0ddbb9706268058cea38b5)
+
+With the `all_bins` filter, the detected major events matched the paper for VIX (9 of 12) and VXO (7 of 8). Episode precision differed:
+
+| Episode precision | Paper | QCA |
+|---|---:|---:|
+| VIX | 84.2% | 80.0% |
+| VXO | 63.2% | 68.75% |
+
+Results depend on FFT settings and data coverage. Forecasting performance is not established. [Details and limits](docs/REPLICATION.md)
+
 A checked implementation of Hayward, Lennon and Biancalana, *Real-time identification of the onset of financial rogue waves*, arXiv:2606.31475v4.
 
-**Status: partial numerical replication on real VIX, VXO and VSTOXX High data.** With `all_bins`, we detect 9/12 paper VIX events and 7/8 VXO events, matching the exact detected sets in the supplementary tables. Episode precision is 80.0% and 68.75%, versus 84.2% and 63.2% in the paper. The other FFT interpretation gives different results. Exact author settings and data snapshots are unavailable; forecasting performance is not established.
+**Status: partial numerical replication on real VIX, VXO and VSTOXX High data.** The detected event sets match the supplementary tables exactly with `all_bins`; the other FFT interpretation gives different results. Exact author settings and data snapshots are unavailable.
 
 **VSTOXX.** The paper reports 7/8 major events detected and 70.6% episode precision. Our two longer High histories cover different subsets of those eight events. With `all_bins`, DAG (2010–2024) gives 3/4 detected and 60% precision, and Investing (2012–March 2025) gives 3/3 and 50%. With `spectral_peaks`, the same inputs give 3/4 and 100% on DAG, and 2/3 and 60% on Investing. [Results for all 14 VSTOXX scenarios](docs/REPLICATION.md#vstoxx).
 
 The 11 November report adds a comdirect/Eurex daily High history from May 2005 through 10 November 2026. It covers six of the eight published VSTOXX major events. With a 240-observation horizon, `all_bins` detects 6/6 (10/15 useful episodes) and `spectral_peaks` detects 5/6 (7/8). These are new runs following the independent v2 review. [Updated judge report and all 14 figures](docs/judge_20261111/final_analysis_report.md).
 
-[Paper on QCA](https://qca.limex.pro/file/f65a674b-d986-4fa5-a993-7c9e9ed49537--real-time-identification-of-the-onset-of-financial-rogue-waves) · [arXiv v4](https://arxiv.org/abs/2606.31475v4) · [Replication results](docs/REPLICATION.md) · [April 2025 / November 2026](docs/EVENT_STUDY.md) · [Article coverage](docs/ARTICLE_COVERAGE.md)
+[Paper on QCA](https://qca.limex.pro/file/01a1434c-ae30-7c71-9ba0-387b7a41f923--real-time-identification-of-the-onset-of-financial-rogue-waves) · [arXiv v4](https://arxiv.org/abs/2606.31475v4) · [Replication results](docs/REPLICATION.md) · [April 2025 / November 2026](docs/EVENT_STUDY.md) · [Article coverage](docs/ARTICLE_COVERAGE.md)
 
 ## What changed
 
